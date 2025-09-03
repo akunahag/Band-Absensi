@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ekskul Band Sekolah</title>
+  <meta name="description" content="Profil Eskul Band Sekolah: visi, kegiatan, jadwal, prestasi, dan pendaftaran anggota baru." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --muted:#8ba3c7;
+      --text:#e6eefc;
+      --accent:#7dd3fc;/* sky-300 */
+      --accent-2:#60a5fa;/* blue-400 */
+      --ring:#93c5fd;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:linear-gradient(180deg,#071025 0%, #0b1220 60%, #0a0f1d 100%);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--accent)}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(10,15,29,.6);border-bottom:1px solid rgba(125,211,252,.2);z-index:40}
+    nav{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}
+    .brand .logo{width:40px;height:40px;border-radius:12px;background:radial-gradient(120px 60px at 20% 30%, var(--accent), transparent 60%),radial-gradient(90px 60px at 80% 70%, var(--accent-2), transparent 60%), linear-gradient(135deg,#1f2a44, #0e1a30);display:grid;place-items:center;box-shadow:0 8px 20px rgba(96,165,250,.25)}
+    .brand .logo span{font-weight:800}
+    .menu a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--text);opacity:.85}
+    .menu a:hover{background:rgba(125,211,252,.1);opacity:1}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0 0 12px}
+    .hero p{color:var(--muted);font-size:clamp(14px,1.5vw,18px)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+    .badge{font-size:12px;padding:6px 10px;border:1px solid rgba(125,211,252,.35);border-radius:999px;color:var(--accent);background:rgba(125,211,252,.08)}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{appearance:none;border:none;border-radius:14px;padding:12px 16px;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent) 0%, var(--accent-2) 100%);color:#001428;box-shadow:0 10px 24px rgba(96,165,250,.35)}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid rgba(125,211,252,.35)}
+
+    .hero-card{background:linear-gradient(180deg, rgba(96,165,250,.15), rgba(125,211,252,.05));border:1px solid rgba(125,211,252,.25);border-radius:24px;padding:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02), 0 20px 60px rgba(2,8,23,.55)}
+    .stage{aspect-ratio:16/10;border-radius:18px;background:
+      radial-gradient(120px 80px at 20% 80%, rgba(125,211,252,.35), transparent 70%),
+      radial-gradient(140px 80px at 80% 80%, rgba(96,165,250,.35), transparent 70%),
+      linear-gradient( to bottom, #0c162b 0%, #0a1325 60%);
+      display:grid;place-items:center;position:relative;overflow:hidden}
+    .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(200px 60px at 50% 0%, rgba(125,211,252,.25), transparent 60%)}
+    .stage .amp{width:76%;height:58%;border-radius:14px;background:linear-gradient(180deg,#0e182d,#0a1325);border:1px solid rgba(148,163,184,.25);display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
+    .stage .cab{background:#0d162b;border-radius:12px;border:1px solid rgba(148,163,184,.25);position:relative}
+    .stage .cab::before{content:"♪";position:absolute;inset:0;display:grid;place-items:center;color:var(--ring);font-size:26px;opacity:.4}
+
+    /* Sections */
+    section{padding:56px 0;border-top:1px dashed rgba(125,211,252,.15)}
+    section h2{font-size:clamp(22px,3vw,32px);margin:0 0 10px}
+    section p.lead{color:var(--muted);margin-top:0}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--card);border:1px solid rgba(125,211,252,.15);border-radius:18px;padding:18px}
+    .card h3{margin:4px 0 8px}
+    .muted{color:var(--muted)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    /* Table */
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+    th,td{padding:12px 14px;border-bottom:1px dashed rgba(125,211,252,.15);text-align:left}
+    th{color:var(--accent)}
+
+    /* Form */
+    form{display:grid;gap:12px}
+    label{font-size:14px;color:var(--muted)}
+    input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(125,211,252,.25);background:#0b1427;color:var(--text)}
+    input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(147,197,253,.25)}
+    .helper{font-size:12px;color:var(--muted)}
+
+    /* Footer */
+    footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(125,211,252,.12)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns:1fr;gap:16px}
+      .cards, .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      nav{gap:8px}
+      .menu{display:none}
+      .cards, .grid-3, .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"><span>🎸</span></div>
+          <span>Ekskul Band Sekolah</span>
+        </div>
+        <div class="menu" aria-label="Menu utama">
+          <a href="#tentang">Tentang</a>
+          <a href="#kegiatan">Kegiatan</a>
+          <a href="#jadwal">Jadwal</a>
+          <a href="#prestasi">Prestasi</a>
+          <a href="#daftar">Daftar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero" aria-label="Sampul">
+        <div>
+          <h1>Temukan Ritme, Wujudkan Panggungmu 🎶</h1>
+          <p>Kami adalah komunitas musisi muda di sekolah yang belajar, berkreasi, dan tampil bersama. Dari rock sampai pop, dari cover hingga karya orisinal—semua punya tempat di sini.</p>
+          <div class="badges">
+            <span class="badge">Audisi Terbuka</span>
+            <span class="badge">Semua Tingkatan</span>
+            <span class="badge">Gratis Peralatan</span>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="#daftar">Daftar Sekarang</a>
+            <a class="btn btn-ghost" href="#tentang">Pelajari Lebih Lanjut</a>
+          </div>
+        </div>
+        <div class="hero-card" role="img" aria-label="Ilustrasi panggung band">
+          <div class="stage">
+            <div class="amp">
+              <div class="cab"></div>
+              <div class="cab"></div>
+              <div class="cab"></div>
+              <div class="cab"></div>
+              <div class="cab"></div>
+              <div class="cab"></div>
+            </div>
+          </div>
+          <div class="muted" style="padding:10px 6px 0">Visual panggung generatif (CSS) — tanpa gambar eksternal.</div>
+        </div>
+      </section>
+
+      <!-- Tentang -->
+      <section id="tentang" aria-labelledby="judul-tentang">
+        <h2 id="judul-tentang">Tentang Ekskul</h2>
+        <p class="lead">Ekskul Band mewadahi siswa yang ingin mengasah kemampuan bermusik dalam format band modern. Fokus kami pada teknik instrumen, harmoni, aransemen, disiplin latihan, dan performa panggung.</p>
+        <div class="cards" role="list">
+          <article class="card" role="listitem">
+            <h3>Visi</h3>
+            <p>Menjadi ruang aman dan menyenangkan bagi generasi musisi sekolah untuk berkarya, berkolaborasi, dan berprestasi.</p>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Misi</h3>
+            <ul>
+              <li>Latihan rutin terstruktur dengan mentor.</li>
+              <li>Workshop aransemen dan produksi dasar.</li>
+              <li>Pentas internal dan kompetisi eksternal.</li>
+            </ul>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Nilai</h3>
+            <p>Kerja tim, disiplin, kreativitas, dan saling menghargai.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Kegiatan -->
+      <section id="kegiatan" aria-labelledby="judul-kegiatan">
+        <h2 id="judul-kegiatan">Kegiatan Utama</h2>
+        <p class="lead">Program kami dirancang bertahap agar semua anggota—pemula hingga mahir—bisa berkembang.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Latihan Rutin</h3>
+            <p class="muted">Senin Selasa Rabu dan Jumat • Studio Musik Sekolah</p>
+            <ul>
+              <li>Pemanasan & teknik instrumen</li>
+              <li>Latihan lagu & arrangement</li>
+              <li>Gladi panggung</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Evaluasi</h3>
+            <p class="muted">Oleh Pembina</p>
+            <ul>
+              <li>Sesuai Pembina Ingin Meng Evaluasi Apa</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Penampilan</h3>
+            <p class="muted">Festival, pensi, & lomba</p>
+            <ul>
+              <li>Tampil Setiap Hari Jumat</li>
+              <li>Tampil saar ada event</li>
+              <li>Ikut Lomba</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divisi Instrumentasi -->
+      <section aria-labelledby="judul-divisi">
+        <h2 id="judul-divisi">Divisi Instrumentasi</h2>
+        <div class="grid-3">
+          <div class="card"><h3>Vokal 🎤</h3><p>Teknik napas, artikulasi, dan interpretasi.</p></div>
+          <div class="card"><h3>Gitar Melody 🎸</h3><p>Chord, scale, riff, dan improvisasi.</p></div>
+          <div class="card"><h3>Bass 🎶</h3><p>Groove, timing, dan locking dengan drum.</p></div>
+          <div class="card"><h3>Keyboard 🎹</h3><p>Voicing, pad, dan harmoni.</p></div>
+          <div class="card"><h3>Drum 🥁</h3><p>Rudiment, dinamika, dan metronom.</p></div>
+          <div class="card"><h3>Gitar Ryhtem 🎸</h3><p>Chord,Genre,Kelancaran Berpindah Chord</p></div>
+        </div>
+      </section>
+
+      <!-- Jadwal -->
+      <section id="jadwal" aria-labelledby="judul-jadwal">
+        <h2 id="judul-jadwal">Jadwal Semester</h2>
+        <p class="lead">Contoh jadwal dapat disesuaikan dengan kalender sekolah.</p>
+        <div style="overflow:auto">
+          <table aria-label="Tabel jadwal latihan dan kegiatan">
+            <thead>
+              <tr>
+                <th>Minggu</th>
+                <th>Fokus</th>
+                <th>Keluaran</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1–2</td><td>Audisi & pembentukan band</td><td>Formasi & lagu pilihan</td></tr>
+              <tr><td>3–5</td><td>Teknik & aransemen</td><td>Draft aransemen</td></tr>
+              <tr><td>6–8</td><td>Latihan intensif</td><td>Simulasi panggung</td></tr>
+              <tr><td>9</td><td>Rekaman sederhana</td><td>Demo mp3</td></tr>
+              <tr><td>10</td><td>Pentas internal</td><td>Showcase</td></tr>
+              <tr><td>11–12</td><td>Evaluasi & rencana lomba</td><td>Target kompetisi</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+     <!-- Galeri -->
+<section aria-labelledby="judul-galeri">
+  <h2 id="judul-galeri">Galeri</h2>
+  <p class="lead">Tempatkan foto kegiatan terbaik kalian di sini.</p>
+  <div class="grid-3">
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-02 at 20.27.08_8fea189a.jpg" alt="Latihan band di studio" style="border-radius:12px;" />
+    </div>
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-02 at 20.27.08_8fea189a.jpg" alt="Penampilan band di panggung sekolah" style="border-radius:12px;" />
+    </div>
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-02 at 20.27.08_8fea189a.jpg" alt="Workshop aransemen musik" style="border-radius:12px;" />
+    </div>
+  </div>
+</section>
+      <!-- Prestasi -->
+      <section id="prestasi" aria-labelledby="judul-prestasi">
+        <h2 id="judul-prestasi">Prestasi</h2>
+        <div class="cards">
+          <div class="card"><h3>Juara 1</h3><p>Festival Band Pelajar Kota (2024)</p></div>
+          <div class="card"><h3>Best Vocalist</h3><p>Indie School Fest (2023)</p></div>
+          <div class="card"><h3>Top 5</h3><p>Cover Challenge Nasional (2022)</p></div>
+        </div>
+      </section>
+
+      <!-- Testimoni -->
+      <section aria-labelledby="judul-testimoni">
+        <h2 id="judul-testimoni">Kata Mereka</h2>
+        <div class="grid-2">
+          <blockquote class="card">“Latihannya seru dan terstruktur. Aku jadi berani improv di panggung.”<br><span class="muted">— Rani, Vokalis</span></blockquote>
+          <blockquote class="card">“Belajar mixing dasar bikin hasil latihan kami terdengar lebih rapi.”<br><span class="muted">— Dafa, Gitaris</span></blockquote>
+        </div>
+      </section>
+
+      <!-- Form Absensi -->
+      <section id="daftar" aria-labelledby="judul-absensi">
+        <h2 id="judul-absensi">Absensi Anggota</h2>
+        <p class="lead">Isi formulir berikut untuk mencatat kehadiran Anda.</p>
+        <form id="formAbsensi" novalidate>
+          <div class="grid-2">
+            <div>
+              <label for="nama_anggota">Nama Anggota</label>
+              <input id="nama_anggota" name="nama_anggota" type="text" placeholder="Nama kamu" required />
+              <div class="helper">Wajib diisi.</div>
+            </div>
+            <div>
+              <label for="kelas_anggota">Kelas</label>
+              <select id="kelas_anggota" name="kelas_anggota" required>
+                <option value="">Pilih kelas</option>
+                <option>X</option>
+                <option>XI</option>
+                <option>XII</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="tanggal_absensi">Tanggal</label>
+              <input id="tanggal_absensi" name="tanggal_absensi" type="date" required />
+            </div>
+            <div>
+              <label for="waktu_absensi">Waktu Kehadiran</label>
+              <input id="waktu_absensi" name="waktu_absensi" type="time" required />
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit">Kirim Absensi</button>
+            <span id="status" class="helper" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="judul-faq">
+        <h2 id="judul-faq">Pertanyaan Umum (FAQ)</h2>
+        <div class="cards">
+          <div class="card"><h3>Apakah perlu alat sendiri?</h3><p>Tidak wajib. Sekolah menyediakan drum, amp, dan keyboard. Gitar/bass pribadi dianjurkan jika ada.</p></div>
+          <div class="card"><h3>Apakah ada iuran?</h3><p>Tidak ada iuran wajib. Biaya hanya jika ada kebutuhan khusus (misal: sewa studio luar).</p></div>
+          <div class="card"><h3>Harus bisa baca not?</h3><p>Tidak harus. Dasar teori musik akan diajarkan bertahap.</p></div>
+        </div>
+      </section>
+
+      <!-- Kontak -->
+      <section aria-labelledby="judul-kontak">
+        <h2 id="judul-kontak">Kontak Pembina</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Pak Andi (Pembina)</h3>
+            <p>Email: <a href="mailto:andi@sekolah.sch.id">andi@sekolah.sch.id</a><br>WA: 08xx-xxxx-xxxx</p>
+          </div>
+          <div class="card">
+            <h3>Studio Musik Sekolah</h3>
+            <p>Gedung E, Lantai 2 • Senin–Jumat 14.00–17.00</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Ekskul Band Sekolah • Dibuat dengan ♥ oleh tim kreatif.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun dinamis di footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll sederhana untuk anchor
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+
+    // Validasi sederhana form absensi (client-side)
+    const form=document.getElementById('formAbsensi');
+    const status=document.getElementById('status');
+    form.addEventListener('submit', async (e)=>{ // Tambahkan 'async'
+      e.preventDefault();
+      const data=new FormData(form);
+      const required=['nama_anggota','kelas_anggota','tanggal_absensi','waktu_absensi'];
+      for(const k of required){
+        if(!data.get(k)){
+          status.textContent='Harap lengkapi semua kolom wajib.';
+          status.style.color='var(--accent)';
+          return;
+        }
+      }
+
+      // Mengirim data ke backend
+      try {
+        const response = await fetch('http://localhost:3000/api/absensi', { // Sesuaikan URL backend Anda setelah deploy
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(Object.fromEntries(data.entries()))
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          status.textContent = result.message;
+          status.style.color = 'var(--accent)';
+          form.reset();
+        } else {
+          status.textContent = `Error: ${result.message || 'Terjadi kesalahan.'}`;
+          status.style.color = 'red';
+        }
+      } catch (error) {
+        console.error('Error submitting absensi:', error);
+        status.textContent = 'Terjadi kesalahan jaringan atau server.';
+        status.style.color = 'red';
+      }
+    });
+  </script>
+</body>
+</html>
